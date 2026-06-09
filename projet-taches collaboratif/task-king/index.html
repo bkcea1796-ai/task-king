@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestionnaire de Tâches Collaboratif</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- EN-TÊTE -->
+    <header class="app-header">
+      <div class="hd-top">
+        <div class="hd-brand">
+          <h1>🗓️ Task-King</h1>
+          <small>Collaboratif &nbsp;&nbsp;</small>
+        </div>
+        <button id="btnNew" class="btn btn-new">＋ Nouvelle Tâche</button>
+      </div>
+      <div class="filter-bar">
+        <div class="fg">
+          <label for="filterStatus">Statut :</label>
+          <select id="filterStatus">
+            <option value="all">Tous</option>
+            <option value="todo">À faire</option>
+            <option value="inprogress">En cours</option>
+            <option value="done">Terminé</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="filterPriority">Priorité :</label>
+          <select id="filterPriority">
+            <option value="all">Toutes</option>
+            <option value="high">Haute</option>
+            <option value="medium">Moyenne</option>
+            <option value="low">Basse</option>
+          </select>
+        </div>
+        <span class="count-pill" id="taskCount">0 tâche(s)</span>
+      </div>
+    </header>
+
+    <!-- TABLEAU -->
+    <main class="board">
+      <section class="k-col c-todo">
+        <div class="col-hd">
+          <h2>📋 À faire</h2>
+          <span class="col-badge" id="badge-todo">0</span>
+        </div>
+        <div class="t-list" id="list-todo"></div>
+      </section>
+      <section class="k-col c-prog">
+        <div class="col-hd">
+          <h2>⚡ En cours</h2>
+          <span class="col-badge" id="badge-inprogress">0</span>
+        </div>
+        <div class="t-list" id="list-inprogress"></div>
+      </section>
+      <section class="k-col c-done">
+        <div class="col-hd">
+          <h2>✅ Terminé</h2>
+          <span class="col-badge" id="badge-done">0</span>
+        </div>
+        <div class="t-list" id="list-done"></div>
+      </section>
+    </main>
+
+    <!-- MODALE : Ajout / Modification -->
+    <div id="taskModal" class="overlay" style="display: none">
+      <div class="m-box">
+        <div class="m-hd">
+          <h3 id="modalTitle">Nouvelle Tâche</h3>
+          <button class="btn-x" id="closeModal">&times;</button>
+        </div>
+        <div class="m-body">
+          <div class="f-grp">
+            <label for="formTitle">Titre <span class="req">*</span></label>
+            <input
+              type="text"
+              id="formTitle"
+              placeholder="Titre de la tâche…"
+              autocomplete="off"
+            />
+            <span class="f-err" id="errTitle">⚠ Le titre est obligatoire.</span>
+          </div>
+          <div class="f-grp">
+            <label for="formDesc">Description</label>
+            <textarea
+              id="formDesc"
+              placeholder="Description (optionnel)…"
+            ></textarea>
+          </div>
+          <div class="f-row">
+            <div class="f-grp">
+              <label for="formPriority">Priorité</label>
+              <select id="formPriority">
+                <option value="high">🔴 Haute</option>
+                <option value="medium" selected>🟠 Moyenne</option>
+                <option value="low">🟢 Basse</option>
+              </select>
+            </div>
+            <div class="f-grp">
+              <label for="formStatus">Statut</label>
+              <select id="formStatus">
+                <option value="todo" selected>📋 À faire</option>
+                <option value="inprogress">⚡ En cours</option>
+                <option value="done">✅ Terminé</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="m-ft">
+          <button class="btn btn-sec" id="cancelModal">Annuler</button>
+          <button class="btn btn-sav" id="saveTask">💾 Enregistrer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE : Confirmation suppression -->
+    <div id="confirmModal" class="overlay" style="display: none">
+      <div class="m-box sm">
+        <div class="m-hd"><h3>⚠️ Confirmation</h3></div>
+        <div class="m-body">
+          <p class="cnf-txt">Supprimer cette tâche définitivement ?</p>
+          <p class="cnf-note">Cette action est irréversible.</p>
+        </div>
+        <div class="m-ft">
+          <button class="btn btn-sec" id="cancelDel">Annuler</button>
+          <button class="btn btn-del" id="confirmDel">🗑️ Supprimer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- jQuery CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
